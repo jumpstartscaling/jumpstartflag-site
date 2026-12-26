@@ -200,5 +200,55 @@
       ]
     }
   ],
-  "lineage": []
+  "lineage": [],
+  "source_review": {
+    "repository_id": 1194772929,
+    "repository": "jumpstartscaling/jumpstartflag-site",
+    "revision": "c2c3539477c063f93c8c5b3a874284e00db37bdb",
+    "tree": "b71a324b7a57b6938b797474ebd2b0d1d4a15288",
+    "source": "https://github.com/jumpstartscaling/jumpstartflag-site/tree/c2c3539477c063f93c8c5b3a874284e00db37bdb",
+    "tracked_paths": 329,
+    "operations": [
+      {
+        "operation": "Order the article index by publication date",
+        "source": "https://github.com/jumpstartscaling/jumpstartflag-site/blob/c2c3539477c063f93c8c5b3a874284e00db37bdb/src/pages/intel/index.astro#L8-L8",
+        "folder": "https://github.com/jumpstartscaling/jumpstartflag-site/tree/c2c3539477c063f93c8c5b3a874284e00db37bdb/src/pages/intel",
+        "line": 8
+      }
+    ],
+    "skills": [
+      "Repository identification",
+      "Git tree reconciliation",
+      "Dossier verification",
+      "Exact-line source review",
+      "Harris evidence tracing"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Python 3",
+      "nl",
+      "sed"
+    ],
+    "commands": [
+      {
+        "purpose": "Confirm the reviewed tree",
+        "command": "git rev-parse c2c3539477c063f93c8c5b3a874284e00db37bdb^{tree}"
+      },
+      {
+        "purpose": "Count tracked entries",
+        "command": "git ls-tree -r -z --name-only c2c3539477c063f93c8c5b3a874284e00db37bdb | python3 -c \"import sys; print(sys.stdin.buffer.read().count(bytes([0])))\""
+      },
+      {
+        "purpose": "Read order the article index by publication date",
+        "command": "git show c2c3539477c063f93c8c5b3a874284e00db37bdb:src/pages/intel/index.astro | nl -ba | sed -n '6,10p'"
+      },
+      {
+        "purpose": "Check the dossier JSON",
+        "command": "python3 -m json.tool docs/dossier/atlas.json >/dev/null && python3 -m json.tool docs/dossier/coverage.json >/dev/null"
+      }
+    ],
+    "usage": "source review",
+    "deployment_verified": false
+  }
 }
